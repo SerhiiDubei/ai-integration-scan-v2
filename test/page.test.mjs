@@ -86,3 +86,10 @@ test('збірка дає dist/index.html без кореневих абсолю
   assert.equal(out, html);
   assert.doesNotMatch(out, /(?:src|href)="\/(?!\/)/);
 });
+
+test('анімація штрихів: пунктир не коротший за найдовший контур, без конфліктів', () => {
+  const m = css.match(/\.draw\{stroke-dasharray:(\d+);stroke-dashoffset:(\d+)/);
+  assert.ok(m && Number(m[1]) >= 1100 && m[1] === m[2]);
+  assert.doesNotMatch(html, /class="draw"[^>]*stroke-dasharray/);
+  assert.doesNotMatch(html, /stroke-dasharray="[^"]*"[^>]*class="draw"/);
+});
