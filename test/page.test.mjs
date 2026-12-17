@@ -93,3 +93,18 @@ test('анімація штрихів: пунктир не коротший за
   assert.doesNotMatch(html, /class="draw"[^>]*stroke-dasharray/);
   assert.doesNotMatch(html, /stroke-dasharray="[^"]*"[^>]*class="draw"/);
 });
+
+test('схеми зон підписані по обох осях і збігаються з текстом', () => {
+  for (const id of ['zones', 'ex2']) {
+    const svg = section(id).match(/<svg[\s\S]*?<\/svg>/)[0];
+    for (const label of ['AI може', 'AI не може', 'заміщення', 'допомога', 'посилення', 'тільки людина|тільки']) assert.match(svg, new RegExp(label), `${id}: ${label}`);
+    assert.doesNotMatch(svg, /навчити|людина \+ навчання/);
+  }
+  assert.doesNotMatch(html, /два чесні/);
+});
+
+test('є браузерний тест і скрипт test:browser', () => {
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  assert.ok(pkg.scripts['test:browser']);
+  assert.ok(fs.existsSync('tests/app.browser.mjs'));
+});
