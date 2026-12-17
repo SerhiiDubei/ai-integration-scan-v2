@@ -1,0 +1,9 @@
+{
+  "name": "ai-integration-scan-v2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  }
+}
